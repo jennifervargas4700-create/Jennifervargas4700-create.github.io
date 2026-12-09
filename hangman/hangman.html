@@ -11,369 +11,159 @@
     <style>
       @import url("https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&display=swap");
     </style>
-    <title>Fun Activity</title>
-  </head>
-  <body>
-    <nav>
-      <div class="name">Jennifer V</div>
-      <div class="nav-links">
-        <a href="/index.html" style="color: #333; text-decoration: none"
-          >About Me</a
-        >
-        |
-        <a
-          href="/hobbies/hobbies.html"
-          style="color: #333; text-decoration: none"
-          >Hobbies</a
-        >
-        |
-        <a href="/career/career.html" style="color: #333; text-decoration: none"
-          >Career</a
-        >
-        |
-        <a
-          href="/contact/contact.html"
-          style="color: #333; text-decoration: none"
-          >Contact</a
-        >
-        |
-        <a
-          href="/hangman/hangman.html"
-          style="color: #333; text-decoration: none"
-          >Activity</a
-        >
-      </div>
-    </nav>
-    <div class="container">
-      <h1>Who was I named after?</h1>
-      <div class="gallows" id="gallows"></div>
-      <div class="word-display" id="wordDisplay"></div>
-      <div class="message" id="message"></div>
-
-      <div class="keyboard" id="keyboard"></div>
-    </div>
-
+    <link rel="stylesheet" href="/components.css" />
+    <script src="/components.js" defer></script>
+    <title>Fun Activities</title>
     <style>
+      * {
+        box-sizing: border-box;
+      }
+
       body {
-        background-color: #f9f9f9;
-      }
-      nav {
-        align-items: center;
-        background-color: #f1dfe6;
-        padding: 20px;
-        position: top;
-        width: 100%;
-        display: flex;
         margin: 0;
-        box-sizing: border-box;
+        background: #faeff3;
+        font-family: "Times New Roman", Times, serif;
       }
-      .name {
-        font-family: "Mrs Saint Delafield", cursive;
-        text-align: left;
-        font-size: 30px;
-        color: #333;
-      }
-      .nav-links {
-        text-align: right;
-        font-size: 18px;
-        color: #333;
-        margin-left: auto;
-      }
-      footer {
-        background-color: #f1dfe6;
-        padding: 10px;
-        position: bottom;
-        bottom: 0;
-        width: 100%;
-        text-align: center;
-        margin: 0;
-        box-sizing: border-box;
-      }
-      footer a {
-        color: #333;
-        text-decoration: none;
-      }
-      .container {
-        background: white;
-        padding: 30px;
-        border-radius: 12px;
-        box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
-        text-align: center;
-        max-width: 600px;
-        width: 100%;
-        margin: 120px auto 60px;
-      }
-      h1 {
-        color: #333;
-        margin-top: 0;
-      }
-      .gallows {
-        font-family: monospace;
-        font-size: 1.2rem;
-        white-space: pre;
-        padding: 15px;
-        border-radius: 6px;
-        margin: 20px auto;
-        width: 120px;
-        text-align: left;
-        position: center;
-      }
-      .word-display {
-        font-size: 2rem;
-        letter-spacing: 10px;
-        margin: 20px 0;
-        font-weight: bold;
-        min-height: 45px;
-      }
-      .word-display span {
-        display: inline-block;
-        margin: 0 5px;
-      }
-      .word-display .space {
-        margin: 0 15px;
-        letter-spacing: normal;
-      }
-      .message {
-        font-size: 1.2rem;
-        font-weight: bold;
-        height: 30px;
-        margin-bottom: 20px;
-      }
-      .keyboard {
-        display: grid;
-        grid-template-columns: repeat(7, 1fr);
-        gap: 8px;
-        margin-bottom: 20px;
-      }
+
       button {
-        padding: 10px;
-        font-size: 1rem;
-        font-weight: bold;
-        border: none;
+        font-family: inherit;
+      }
+
+      .activity-carousel {
+        display: grid;
+        grid-template-columns: 48px minmax(0, 1fr) 48px;
+        align-items: center;
+        gap: 16px;
+        width: calc(100% - 48px);
+        max-width: 1100px;
+        margin: 64px auto;
+      }
+
+      .activity-viewport {
+        min-width: 0;
+        overflow: hidden;
+        border-radius: 12px;
+      }
+
+      .activity-track {
+        display: flex;
+        transition: transform 0.3s ease;
+      }
+
+      .activity-panel {
+        display: flex;
+        flex: 0 0 100%;
+        min-width: 0;
+        justify-content: center;
+      }
+
+      .activity-frame {
+        display: block;
+        width: 100%;
+        max-width: 600px;
+        height: 700px;
+        border: 0;
+        background: transparent;
+      }
+
+      .activity-nav {
+        width: 48px;
+        height: 48px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
         background: #a5bedb;
         color: white;
-        border-radius: 4px;
+        font-size: 2rem;
+        line-height: 1;
         cursor: pointer;
-        transition: all 0.2s;
       }
-      button:hover:not(:disabled) {
+
+      .activity-nav:hover {
         background: #0056b3;
       }
-      button:disabled {
-        background: #ccc;
-        cursor: not-allowed;
-      }
-      .reset-btn {
-        background: #96d8a6;
-        grid-column: span 7;
-        padding: 12px;
-      }
-      .reset-btn:hover {
-        background: #218838;
+
+      @media (max-width: 600px) {
+        .activity-carousel {
+          grid-template-columns: 40px minmax(0, 1fr) 40px;
+          grid-template-areas:
+            "previous . next"
+            "viewport viewport viewport";
+          gap: 8px;
+          width: calc(100% - 24px);
+          margin: 32px auto;
+        }
+
+        .activity-previous {
+          grid-area: previous;
+        }
+
+        .activity-viewport {
+          grid-area: viewport;
+        }
+
+        .activity-next {
+          grid-area: next;
+        }
+
+        .activity-nav {
+          width: 40px;
+          height: 40px;
+        }
+
+        .activity-frame {
+          height: 780px;
+        }
       }
     </style>
+  </head>
+  <body>
+    <div id="site-header"></div>
+    <main class="activity-carousel" aria-label="Activities">
+      <button type="button" class="activity-nav activity-previous" aria-label="Previous activity">
+        <span aria-hidden="true">&lsaquo;</span>
+      </button>
+      <div class="activity-viewport">
+        <div class="activity-track">
+          <section class="activity-panel" aria-label="Hangman">
+            <iframe class="activity-frame" src="/hangman/hangman-game.html?embedded=true&v=8" title="Hangman game"></iframe>
+          </section>
+          <section class="activity-panel" aria-label="Wordle">
+            <iframe class="activity-frame" src="/hangman/wordle.html?embedded=true&v=5" title="Wordle game"></iframe>
+          </section>
+          <section class="activity-panel" aria-label="Activity 3">
+            <iframe class="activity-frame" src="/hangman/activity3.html?embedded=true&v=5" title="Activity 3"></iframe>
+          </section>
+        </div>
+      </div>
+      <button type="button" class="activity-nav activity-next" aria-label="Next activity">
+        <span aria-hidden="true">&rsaquo;</span>
+      </button>
+    </main>
+    <div id="site-footer"></div>
     <script>
-      const targetWord = "JENNIFER LOPEZ";
-      let guessedLetters = new Set();
-      let mistakes = 0;
-      const maxMistakes = 6;
+      const activityTrack = document.querySelector(".activity-track");
+      const activityPanels = Array.from(activityTrack.children);
+      let currentActivity = 0;
 
-      const gallowsStages = [
-        `  +---+
-
-  |   |
-      |
-      |
-      |
-      |
-=========`,
-        `  +---+
-
-  |   |
-  O   |
-      |
-      |
-      |
-=========`,
-        `  +---+
-
-  |   |
-  O   |
-
-  |   |
-      |
-      |
-=========`,
-        `  +---+
-
-  |   |
-  O   |
- /|   |
-      |
-      |
-=========`,
-        `  +---+
-
-  |   |
-  O   |
- /|\\  |
-      |
-      |
-=========`,
-        `  +---+
-
-  |   |
-  O   |
- /|\\  |
- /    |
-      |
-=========`,
-        `  +---+
-
-  |   |
-  O   |
- /|\\  |
- / \\  |
-      |
-=========`,
-      ];
-
-      function initGame() {
-        guessedLetters.clear();
-        mistakes = 0;
-        document.getElementById("message").innerText =
-          "Hint: I was named after a famous singer and actress!";
-        document.getElementById("message").style.color = "#333";
-
-        renderWord();
-        renderGallows();
-        renderKeyboard();
+      function showActivity(index) {
+        currentActivity = (index + activityPanels.length) % activityPanels.length;
+        activityTrack.style.transform = `translateX(-${currentActivity * 100}%)`;
+        activityPanels.forEach((panel, panelIndex) => {
+          const isInactive = panelIndex !== currentActivity;
+          panel.inert = isInactive;
+          panel.setAttribute("aria-hidden", String(isInactive));
+        });
       }
 
-      function renderWord() {
-        const display = document.getElementById("wordDisplay");
-        display.innerHTML = "";
+      document.querySelector(".activity-previous").addEventListener("click", () => {
+        showActivity(currentActivity - 1);
+      });
+      document.querySelector(".activity-next").addEventListener("click", () => {
+        showActivity(currentActivity + 1);
+      });
 
-        for (let char of targetWord) {
-          if (char === " ") {
-            const spaceSpan = document.createElement("span");
-            spaceSpan.className = "space";
-            spaceSpan.innerHTML = "&nbsp;";
-            display.appendChild(spaceSpan);
-          } else if (guessedLetters.has(char)) {
-            const letterSpan = document.createElement("span");
-            letterSpan.innerText = char;
-            display.appendChild(letterSpan);
-          } else {
-            const letterSpan = document.createElement("span");
-            letterSpan.innerText = "_";
-            display.appendChild(letterSpan);
-          }
-        }
-      }
-
-      function renderGallows() {
-        document.getElementById("gallows").textContent =
-          gallowsStages[mistakes];
-      }
-
-      function renderKeyboard() {
-        const keyboard = document.getElementById("keyboard");
-        keyboard.innerHTML = "";
-
-        const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-        for (let letter of alphabet) {
-          const btn = document.createElement("button");
-          btn.innerText = letter;
-          btn.onclick = () => handleGuess(letter);
-          keyboard.appendChild(btn);
-        }
-
-        const resetBtn = document.createElement("button");
-        resetBtn.innerText = "Play Again";
-        resetBtn.className = "reset-btn";
-        resetBtn.onclick = initGame;
-        keyboard.appendChild(resetBtn);
-      }
-
-      function handleGuess(letter) {
-        guessedLetters.add(letter);
-
-        // Disable the clicked button
-        const buttons = document.querySelectorAll(
-          "#keyboard button:not(.reset-btn)",
-        );
-        for (let btn of buttons) {
-          if (btn.innerText === letter) {
-            btn.disabled = true;
-            break;
-          }
-        }
-
-        if (targetWord.includes(letter)) {
-          renderWord();
-          checkWin();
-        } else {
-          mistakes++;
-          renderGallows();
-          checkLose();
-        }
-      }
-
-      function checkWin() {
-        const hasWon = [...targetWord].every(
-          (char) => char === " " || guessedLetters.has(char),
-        );
-        if (hasWon) {
-          document.getElementById("message").innerText =
-            "🎉 You Win! It's Jennifer Lopez!";
-          document.getElementById("message").style.color = "#28a745";
-          disableAllLetters();
-        }
-      }
-
-      function checkLose() {
-        if (mistakes >= maxMistakes) {
-          document.getElementById("message").innerText =
-            "💥 Game Over! The answer was Jennifer Lopez.";
-          document.getElementById("message").style.color = "#dc3545";
-          disableAllLetters();
-
-          // Show the full word
-          guessedLetters = new Set("JENNIFERLOPEZ");
-          renderWord();
-        }
-      }
-
-      function disableAllLetters() {
-        const buttons = document.querySelectorAll(
-          "#keyboard button:not(.reset-btn)",
-        );
-        buttons.forEach((btn) => (btn.disabled = true));
-      }
-
-      // Start the game on page load
-      initGame();
+      showActivity(0);
     </script>
-    <footer>
-      <p>&copy; 2026 Jennifer Vargas' Personal Website</p>
-      <p>
-        Informally Connect With Me On:
-        <a
-          href="https://www.whattsapp.com"
-          style="color: #333; text-decoration: none"
-          target="_blank"
-          >WhatsApp</a
-        >
-        |
-        <a
-          href="https://www.instagram.com/jen.n.ifer"
-          style="color: #333; text-decoration: none"
-          target="_blank"
-          >Instagram</a
-        >
-        |
-      </p>
-    </footer>
   </body>
 </html>

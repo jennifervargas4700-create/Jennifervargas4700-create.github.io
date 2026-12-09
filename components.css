@@ -1,0 +1,38 @@
+.site-header nav {
+  align-items: center;
+  background-color: #f1dfe6;
+  padding: 20px;
+  width: 100%;
+  display: flex;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.name {
+  font-family: "Mrs Saint Delafield", cursive;
+  text-align: left;
+  font-size: 30px;
+  color: #333;
+}
+
+.nav-links {
+  text-align: right;
+  font-size: 18px;
+  color: #333;
+  margin-left: auto;
+}
+
+.nav-links a,
+.site-footer a {
+  color: #333;
+  text-decoration: none;
+}
+
+.site-footer {
+  background-color: #f1dfe6;
+  padding: 10px;
+  width: 100%;
+  text-align: center;
+  margin: 0;
+  box-sizing: border-box;
+}
