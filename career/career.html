@@ -11,99 +11,115 @@
     <style>
       @import url("https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&display=swap");
     </style>
+    <link rel="stylesheet" href="/components.css" />
+    <script src="/components.js" defer></script>
     <title>Career</title>
   </head>
   <body>
-    <nav>
-      <div class="name">Jennifer V</div>
-      <div class="nav-links">
-        <a href="/index.html" style="color: #333; text-decoration: none"
-          >About Me</a
-        >
-        |
-        <a
-          href="/hobbies/hobbies.html"
-          style="color: #333; text-decoration: none"
-          >Hobbies</a
-        >
-        |
-        <a href="/career/career.html" style="color: #333; text-decoration: none"
-          >Career</a
-        >
-        |
-        <a
-          href="/contact/contact.html"
-          style="color: #333; text-decoration: none"
-          >Contact</a
-        >
-        |
-        <a
-          href="/hangman/hangman.html"
-          style="color: #333; text-decoration: none"
-          >Activity</a
-        >
-      </div>
-    </nav>
-    <footer>
-      <p>&copy; 2026 Jennifer Vargas' Personal Website</p>
-      <p>
-        Informally Connect With Me On:
-        <a
-          href="https://www.whattsapp.com"
-          style="color: #333; text-decoration: none"
-          target="_blank"
-          >WhatsApp</a
-        >
-        |
-        <a
-          href="https://www.instagram.com/jen.n.ifer"
-          style="color: #333; text-decoration: none"
-          target="_blank"
-          >Instagram</a
-        >
-        |
-      </p>
-    </footer>
+    <div id="site-header"></div>
+    <main class="career-layout">
+      <section class="career-entry" aria-labelledby="career-title">
+        <div class="career-summary">
+          <h1 id="career-title">ThredUp</h1>
+          <h2>IT Support Specialist</h2>
+          <p class="career-dates">June 2022 - Present</p>
+          <p>
+            I have worked at ThredUp for over four years as an IT Support
+            Specialist. During that time, I have developed my troubleshooting
+            skills, learned to support people with different needs, and
+            strengthened my communication. I have also gained experience
+            working in a fast-paced environment and prioritizing tasks.
+          </p>
+          <h3>Projects:</h3>
+          <ul>
+            <li>
+              <strong>Meeting Photobooth:</strong> I was able to create a photobooth
+              for quarterly meetings that allowed employees to take pictures and share them, 
+              this was first created in a controlled envioornment through creating and setting 
+              up an Ubuntu server. From there after I was able to present its functionality to 
+              the team I was able to get approval to upload it into a GitHub repository and have 
+              it deployed to a production environment.
+            </li>
+            <li>
+              <strong>System Administration:</strong> Manage and maintain IT
+              systems, including software applications.
+            </li>
+            <li>
+              <strong>Training and Documentation:</strong> Create training
+              materials and documentation for employees on IT systems and best
+              practices.
+            </li>
+          </ul>
+        </div>
+        <div class="career-logo-panel">
+          <a href="https://www.thredup.com/">
+            <img src="/images/ThredUp/ThredUp.png" alt="Visit ThredUp" />
+          </a>
+        </div>
+      </section>
+    </main>
+    <div id="site-footer"></div>
 
     <style>
       body {
-        background-color: #f9f9f9;
+        background-color: #faeff3;
       }
-      nav {
+
+      .career-layout {
+        min-height: calc(100vh - 120px);
+        padding: 40px;
+      }
+
+      .career-entry {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         align-items: center;
-        background-color: #f1dfe6;
-        padding: 20px;
-        position: top;
+        gap: 32px;
+      }
+
+      .career-summary,
+      .career-logo-panel {
+        min-width: 0;
+      }
+
+      .career-summary h1 {
+        margin: 0 0 12px;
+      }
+
+      .career-summary h2 {
+        margin: 0 0 8px;
+      }
+
+      .career-dates {
+        margin: 0 0 20px;
+      }
+
+      .career-summary p,
+      .career-summary li {
+        font-size: 1.1rem;
+        line-height: 1.6;
+      }
+
+      .career-logo-panel img {
+        display: block;
         width: 100%;
-        display: flex;
-        margin: 0;
-        box-sizing: border-box;
+        height: 240px;
+        object-fit: contain;
       }
-      .name {
-        font-family: "Mrs Saint Delafield", cursive;
-        text-align: left;
-        font-size: 30px;
-        color: #333;
-      }
-      .nav-links {
-        text-align: right;
-        font-size: 18px;
-        color: #333;
-        margin-left: auto;
-      }
-      footer {
-        background-color: #f1dfe6;
-        padding: 10px;
-        position: bottom;
-        bottom: 0;
-        width: 100%;
-        text-align: center;
-        margin: 0;
-        box-sizing: border-box;
-      }
-      footer a {
-        color: #333;
-        text-decoration: none;
+
+      @media (max-width: 600px) {
+        .career-layout {
+          padding: 24px;
+        }
+
+        .career-entry {
+          grid-template-columns: 1fr;
+          gap: 16px;
+        }
+
+        .career-logo-panel img {
+          height: 200px;
+        }
       }
     </style>
   </body>

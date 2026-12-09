@@ -11,99 +11,115 @@
     <style>
       @import url("https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&display=swap");
     </style>
+    <link rel="stylesheet" href="/components.css" />
+    <script src="/components.js" defer></script>
     <title>Hobbies</title>
   </head>
   <body>
-    <nav>
-      <div class="name">Jennifer V</div>
-      <div class="nav-links">
-        <a href="/index.html" style="color: #333; text-decoration: none"
-          >About Me</a
-        >
-        |
-        <a
-          href="/hobbies/hobbies.html"
-          style="color: #333; text-decoration: none"
-          >Hobbies</a
-        >
-        |
-        <a href="/career/career.html" style="color: #333; text-decoration: none"
-          >Career</a
-        >
-        |
-        <a
-          href="/contact/contact.html"
-          style="color: #333; text-decoration: none"
-          >Contact</a
-        >
-        |
-        <a
-          href="/hangman/hangman.html"
-          style="color: #333; text-decoration: none"
-          >Activity</a
-        >
-      </div>
-    </nav>
-    <footer>
-      <p>&copy; 2026 Jennifer Vargas' Personal Website</p>
-      <p>
-        Informally Connect With Me On:
-        <a
-          href="https://www.whattsapp.com"
-          style="color: #333; text-decoration: none"
-          target="_blank"
-          >WhatsApp</a
-        >
-        |
-        <a
-          href="https://www.instagram.com/jen.n.ifer"
-          style="color: #333; text-decoration: none"
-          target="_blank"
-          >Instagram</a
-        >
-        |
-      </p>
-    </footer>
+    <div id="site-header"></div>
+    <main class="hobbies-layout">
+      <section class="hobby-entry">
+        <div class="hobby-image-panel">
+          <a href="https://www.barnesandnoble.com/w/project-hail-mary-andy-weir/1137456421">
+            <img src="/images/Hobbies/PHM.jpg" alt="Project Hail Mary by Andy Weir book cover" />
+          </a>
+        </div>
+        <div class="hobbies-content">
+          <h2>Reading:</h2>
+          <p>
+            I have always been an avid reader, but I have recently caught myself in a bit of a funk.
+            to combat this I have been incorporating reading on the treadmil every time I go to the gym.
+            I saw so much progress in my reading and have been able to get up to 2 hours of excersize by
+            simply reading a book. So far I have finished Project Hail Mary by Andy Weir, and I am
+            currently reading The Martian by the same author.
+          </p>
+        </div>
+      </section>
+      <section class="hobby-entry">
+        <div class="hobby-image-panel">
+          <a href="https://www.barnesandnoble.com/collections/toys-games/puzzles/3d-puzzles-1">
+            <img src="/images/Hobbies/Thinker.png" alt="A thinker representing puzzles" />
+          </a>
+        </div>
+        <div class="hobbies-content">
+          <h2>Puzzles:</h2>
+          <p>
+            I enjoy solving puzzles in my free time. They help me relax and challenge my mind.
+          </p>
+        </div>
+      </section>
+      <section class="hobby-entry">
+        <div class="hobby-image-panel">
+          <img src="/images/Hobbies/Daydreaming.png" alt="Daydreaming illustration" />
+        </div>
+        <div class="hobbies-content">
+          <h2>Daydreaming:</h2>
+          <p>
+            I often find myself lost in thought, imagining different scenarios and possibilities. I find
+            it facinating to explore the depts and various outcomes of situations in my mind. It allows me
+            to think creatively and come up with unique solutions to problems.
+          </p>
+        </div>
+      </section>
+    </main>
+    <div id="site-footer"></div>
 
     <style>
       body {
-        background-color: #f9f9f9;
+        background-color: #faeff3;
       }
-      nav {
-        align-items: center;
-        background-color: #f1dfe6;
-        padding: 20px;
-        position: top;
-        width: 100%;
+      
+
+      .hobbies-layout {
         display: flex;
-        margin: 0;
-        box-sizing: border-box;
+        flex-direction: column;
+        gap: 24px;
+        min-height: calc(100vh - 120px);
+        padding: 40px;
       }
-      .name {
-        font-family: "Mrs Saint Delafield", cursive;
-        text-align: left;
-        font-size: 30px;
-        color: #333;
+
+      .hobby-entry {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: center;
+        gap: 32px;
       }
-      .nav-links {
-        text-align: right;
-        font-size: 18px;
-        color: #333;
-        margin-left: auto;
+
+      .hobby-image-panel,
+      .hobbies-content {
+        min-width: 0;
       }
-      footer {
-        background-color: #f1dfe6;
-        padding: 10px;
-        position: bottom;
-        bottom: 0;
+
+      .hobby-image-panel img {
+        display: block;
         width: 100%;
-        text-align: center;
-        margin: 0;
-        box-sizing: border-box;
+        height: 240px;
+        object-fit: contain;
       }
-      footer a {
-        color: #333;
-        text-decoration: none;
+
+      .hobbies-content h2 {
+        margin: 0 0 12px;
+      }
+
+      .hobbies-content p {
+        margin: 0 0 28px;
+        line-height: 1.6;
+      }
+
+      @media (max-width: 600px) {
+        .hobbies-layout {
+          gap: 24px;
+          padding: 24px;
+        }
+
+        .hobby-entry {
+          grid-template-columns: 1fr;
+          gap: 16px;
+        }
+
+        .hobby-image-panel img {
+          height: 200px;
+        }
       }
     </style>
   </body>

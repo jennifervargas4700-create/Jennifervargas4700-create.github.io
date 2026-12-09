@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hangman</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: #faeff3;
+        font-family: "Times New Roman", Times, serif;
+      }
+
+      button {
+        font-family: inherit;
+      }
+
+      .game-container {
+        display: flex;
+        width: calc(100% - 32px);
+        max-width: 500px;
+        min-height: 650px;
+        flex-direction: column;
+        margin: 16px auto;
+        padding: 30px;
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        text-align: center;
+      }
+
+      .game-container h1 {
+        margin-top: 0;
+        color: #333;
+      }
+
+      .gallows {
+        width: 100%;
+        min-height: 180px;
+        margin: 20px auto;
+        padding: 15px;
+        font-family: monospace;
+        font-size: 1.2rem;
+        text-align: center;
+        white-space: pre;
+      }
+
+      .word-display {
+        min-height: 45px;
+        margin: 20px 0;
+        font-size: 2rem;
+        font-weight: bold;
+        letter-spacing: 10px;
+      }
+
+      .word-display span {
+        display: inline-block;
+        margin: 0 5px;
+      }
+
+      .word-display .space {
+        margin: 0 15px;
+        letter-spacing: normal;
+      }
+
+      .message {
+        min-height: 30px;
+        margin-bottom: 20px;
+        font-size: 1.1rem;
+        font-weight: bold;
+      }
+
+      .keyboard {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 8px;
+        margin-top: auto;
+        margin-bottom: 20px;
+      }
+
+      .keyboard button {
+        padding: 10px;
+        border: 0;
+        border-radius: 4px;
+        background: #a5bedb;
+        color: #fff;
+        font-size: 1rem;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      .keyboard button:hover:not(:disabled) {
+        background: #0056b3;
+      }
+
+      .keyboard button:disabled {
+        background: #ccc;
+        cursor: not-allowed;
+      }
+
+      .reset-btn {
+        grid-column: span 7;
+        padding: 12px;
+        background: #96d8a6 !important;
+      }
+
+      .reset-btn:hover {
+        background: #218838 !important;
+      }
+
+      @media (max-width: 600px) {
+        .game-container {
+          margin: 16px auto;
+          padding: 20px;
+        }
+
+        .game-container h1 {
+          font-size: clamp(1.1rem, 5.5vw, 1.35rem);
+        }
+
+        .gallows {
+          font-size: 1rem;
+        }
+
+        .word-display {
+          font-size: 1.2rem;
+          letter-spacing: 2px;
+        }
+
+        .word-display span {
+          margin: 0 2px;
+        }
+
+        .word-display .space {
+          margin: 0 6px;
+        }
+
+        .message {
+          font-size: 0.9rem;
+        }
+
+        .keyboard {
+          gap: 5px;
+        }
+
+        .keyboard button {
+          padding: 8px 4px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="game-container">
+      <h1>Who was I named after?</h1>
+      <div class="gallows" id="gallows" aria-hidden="true"></div>
+      <div class="word-display" id="wordDisplay" aria-label="Word to guess"></div>
+      <div class="message" id="message" role="status" aria-live="polite"></div>
+      <div class="keyboard" id="keyboard" aria-label="Choose a letter"></div>
+    </main>
+    <script>
+      const targetWord = "JENNIFER LOPEZ";
+      let guessedLetters = new Set();
+      let mistakes = 0;
+      const maxMistakes = 6;
+
+      const gallowsStages = [
+        `  +---+
+
+  |   |
+      |
+      |
+      |
+      |
+=========`,
+        `  +---+
+
+  |   |
+  O   |
+      |
+      |
+=========`,
+        `  +---+
+
+  |   |
+  O   |
+  |   |
+      |
+      |
+=========`,
+        `  +---+
+
+  |   |
+  O   |
+ /|   |
+      |
+      |
+=========`,
+        `  +---+
+
+  |   |
+  O   |
+ /|\\  |
+      |
+=========`,
+        `  +---+
+
+  |   |
+  O   |
+ /|\\  |
+ /    |
+      |
+=========`,
+        `  +---+
+
+  |   |
+  O   |
+ /|\\  |
+ / \\  |
+      |
+=========`,
+      ];
+
+      function initGame() {
+        guessedLetters.clear();
+        mistakes = 0;
+        const message = document.getElementById("message");
+        message.textContent = "Hint: I was named after a famous singer and actress!";
+        message.style.color = "#333";
+        renderWord();
+        renderGallows();
+        renderKeyboard();
+      }
+
+      function renderWord() {
+        const display = document.getElementById("wordDisplay");
+        display.innerHTML = "";
+
+        for (const char of targetWord) {
+          const letterSpan = document.createElement("span");
+          if (char === " ") {
+            letterSpan.className = "space";
+            letterSpan.innerHTML = "&nbsp;";
+          } else {
+            letterSpan.textContent = guessedLetters.has(char) ? char : "_";
+          }
+          display.appendChild(letterSpan);
+        }
+      }
+
+      function renderGallows() {
+        document.getElementById("gallows").textContent = gallowsStages[mistakes];
+      }
+
+      function renderKeyboard() {
+        const keyboard = document.getElementById("keyboard");
+        keyboard.innerHTML = "";
+
+        for (const letter of "ABCDEFGHIJKLMNOPQRSTUVWXYZ") {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.textContent = letter;
+          button.addEventListener("click", () => handleGuess(letter));
+          keyboard.appendChild(button);
+        }
+
+        const resetButton = document.createElement("button");
+        resetButton.type = "button";
+        resetButton.textContent = "Play Again";
+        resetButton.className = "reset-btn";
+        resetButton.addEventListener("click", initGame);
+        keyboard.appendChild(resetButton);
+      }
+
+      function handleGuess(letter) {
+        if (guessedLetters.has(letter) || mistakes >= maxMistakes || hasWon()) return;
+        guessedLetters.add(letter);
+
+        const buttons = document.querySelectorAll("#keyboard button:not(.reset-btn)");
+        for (const button of buttons) {
+          if (button.textContent === letter) {
+            button.disabled = true;
+            break;
+          }
+        }
+
+        if (targetWord.includes(letter)) {
+          renderWord();
+          checkWin();
+        } else {
+          mistakes++;
+          renderGallows();
+          checkLose();
+        }
+      }
+
+      function hasWon() {
+        return [...targetWord].every((char) => char === " " || guessedLetters.has(char));
+      }
+
+      function checkWin() {
+        if (hasWon()) {
+          const message = document.getElementById("message");
+          message.textContent = "🎉 You Win! It's Jennifer Lopez!";
+          message.style.color = "#28a745";
+          disableAllLetters();
+        }
+      }
+
+      function checkLose() {
+        if (mistakes >= maxMistakes) {
+          const message = document.getElementById("message");
+          message.textContent = "💥 Game Over! The answer was Jennifer Lopez.";
+          message.style.color = "#dc3545";
+          guessedLetters = new Set("JENNIFERLOPEZ");
+          renderWord();
+          disableAllLetters();
+        }
+      }
+
+      function disableAllLetters() {
+        document
+          .querySelectorAll("#keyboard button:not(.reset-btn)")
+          .forEach((button) => (button.disabled = true));
+      }
+
+      initGame();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wordle</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: #faeff3;
+        font-family: "Times New Roman", Times, serif;
+      }
+
+      button {
+        font-family: inherit;
+      }
+
+      .wordle-game {
+        display: flex;
+        width: calc(100% - 32px);
+        max-width: 500px;
+        min-height: 650px;
+        flex-direction: column;
+        margin: 16px auto;
+        padding: 30px;
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        color: #333;
+        text-align: center;
+        user-select: none;
+      }
+
+      .wordle-game h1 {
+        width: 100%;
+        max-width: 350px;
+        margin: 0 auto 15px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #d3d6da;
+        letter-spacing: 2px;
+      }
+
+      .wordle-message {
+        min-height: 24px;
+        margin-bottom: 10px;
+        font-weight: bold;
+      }
+
+      .wordle-board {
+        display: grid;
+        grid-template-rows: repeat(6, 1fr);
+        gap: 5px;
+        width: max-content;
+        margin: 0 auto 25px;
+      }
+
+      .wordle-row {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 5px;
+      }
+
+      .wordle-tile {
+        display: flex;
+        width: 56px;
+        height: 56px;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid #d3d6da;
+        color: #333;
+        font-size: 2rem;
+        font-weight: bold;
+        text-transform: uppercase;
+        transition: background-color 0.2s, border-color 0.2s;
+      }
+
+      .wordle-tile.filled {
+        border-color: #a5bedb;
+      }
+
+      .wordle-tile.correct,
+      .wordle-key.correct {
+        border-color: #538d4e;
+        background: #538d4e;
+      }
+
+      .wordle-tile.present,
+      .wordle-key.present {
+        border-color: #b59f3b;
+        background: #b59f3b;
+      }
+
+      .wordle-tile.absent,
+      .wordle-key.absent {
+        border-color: #e4916d;
+        background: #e4916d;
+      }
+
+      .wordle-keyboard {
+        display: flex;
+        width: 100%;
+        max-width: 500px;
+        flex-direction: column;
+        gap: 8px;
+        margin: auto auto 30px;
+      }
+
+      .wordle-key-row {
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+      }
+
+      .wordle-key {
+        flex: 1;
+        min-width: 0;
+        max-width: 44px;
+        height: 52px;
+        padding: 0 8px;
+        border: 0;
+        border-radius: 4px;
+        background: #a5bedb;
+        color: #fff;
+        font-size: 0.95rem;
+        font-weight: bold;
+        text-transform: uppercase;
+        cursor: pointer;
+      }
+
+      .wordle-key:hover:not(:disabled) {
+        background: #0056b3;
+      }
+
+      .wordle-key.wide {
+        max-width: 68px;
+        font-size: 0.8rem;
+      }
+
+      .wordle-reset {
+        display: block;
+        margin: 20px auto 0;
+        padding: 10px 20px;
+        border: 0;
+        border-radius: 5px;
+        background: #a5bedb;
+        color: #fff;
+        font-size: 1rem;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      .wordle-reset:hover {
+        background: #0056b3;
+      }
+
+      .wordle-reset[hidden] {
+        display: none;
+      }
+
+      @media (max-width: 600px) {
+        .wordle-game {
+          margin: 16px auto;
+          padding: 20px 12px;
+        }
+
+        .wordle-tile {
+          width: 40px;
+          height: 40px;
+          font-size: 1.4rem;
+        }
+
+        .wordle-board,
+        .wordle-row {
+          gap: 4px;
+        }
+
+        .wordle-key {
+          height: 44px;
+          padding: 0 4px;
+          font-size: 0.8rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wordle-game">
+      <h1>WORDLE</h1>
+      <div class="wordle-message" role="status" aria-live="polite"></div>
+      <div class="wordle-board" role="grid" aria-label="Wordle board"></div>
+      <div class="wordle-keyboard" aria-label="Wordle keyboard"></div>
+      <button type="button" class="wordle-reset" hidden>Play Again</button>
+    </main>
+    <script>
+      (() => {
+        const game = document.querySelector(".wordle-game");
+        const board = game.querySelector(".wordle-board");
+        const keyboard = game.querySelector(".wordle-keyboard");
+        const message = game.querySelector(".wordle-message");
+        const resetButton = game.querySelector(".wordle-reset");
+        const keyboardLayout = [
+          ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"],
+          ["A", "S", "D", "F", "G", "H", "J", "K", "L"],
+          ["ENTER", "Z", "X", "C", "V", "B", "N", "M", "⌫"],
+        ];
+        const keyButtons = new Map();
+        const targetWord = "GREEN";
+        let currentRow = 0;
+        let currentTile = 0;
+        let guesses = [];
+        let gameOver = false;
+        let messageTimer;
+
+        function initWordle() {
+          currentRow = 0;
+          currentTile = 0;
+          guesses = Array.from({ length: 6 }, () => Array(5).fill(""));
+          gameOver = false;
+          message.textContent = "";
+          resetButton.hidden = true;
+          keyButtons.clear();
+
+          board.innerHTML = "";
+          for (let rowIndex = 0; rowIndex < 6; rowIndex++) {
+            const row = document.createElement("div");
+            row.className = "wordle-row";
+            row.setAttribute("role", "row");
+            for (let tileIndex = 0; tileIndex < 5; tileIndex++) {
+              const tile = document.createElement("div");
+              tile.className = "wordle-tile";
+              tile.setAttribute("role", "gridcell");
+              row.appendChild(tile);
+            }
+            board.appendChild(row);
+          }
+
+          keyboard.innerHTML = "";
+          keyboardLayout.forEach((keyboardRow) => {
+            const row = document.createElement("div");
+            row.className = "wordle-key-row";
+            keyboardRow.forEach((key) => {
+              const button = document.createElement("button");
+              button.type = "button";
+              button.textContent = key;
+              button.className = `wordle-key${key.length > 1 ? " wide" : ""}`;
+              button.addEventListener("click", () => handleInput(key));
+              keyButtons.set(key, button);
+              row.appendChild(button);
+            });
+            keyboard.appendChild(row);
+          });
+        }
+
+        function showMessage(text) {
+          window.clearTimeout(messageTimer);
+          message.textContent = text;
+          if (!gameOver) {
+            messageTimer = window.setTimeout(() => {
+              if (!gameOver && message.textContent === text) message.textContent = "";
+            }, 2000);
+          }
+        }
+
+        function updateTile(rowIndex, tileIndex, value) {
+          const tile = board.children[rowIndex].children[tileIndex];
+          tile.textContent = value;
+          tile.classList.toggle("filled", value !== "");
+        }
+
+        function handleInput(key) {
+          if (gameOver) return;
+
+          if (key === "⌫" || key === "BACKSPACE") {
+            if (currentTile > 0) {
+              currentTile--;
+              guesses[currentRow][currentTile] = "";
+              updateTile(currentRow, currentTile, "");
+            }
+            return;
+          }
+
+          if (key === "ENTER") {
+            if (currentTile < 5) {
+              showMessage("Not enough letters");
+              return;
+            }
+            checkGuess();
+            return;
+          }
+
+          if (/^[A-Z]$/.test(key) && currentTile < 5) {
+            guesses[currentRow][currentTile] = key;
+            updateTile(currentRow, currentTile, key);
+            currentTile++;
+          }
+        }
+
+        function checkGuess() {
+          const guess = guesses[currentRow].join("");
+          const targetLetters = targetWord.split("");
+          const guessLetters = guess.split("");
+          const statuses = Array(5).fill("absent");
+
+          for (let index = 0; index < 5; index++) {
+            if (guessLetters[index] === targetLetters[index]) {
+              statuses[index] = "correct";
+              targetLetters[index] = null;
+            }
+          }
+
+          for (let index = 0; index < 5; index++) {
+            const targetIndex = targetLetters.indexOf(guessLetters[index]);
+            if (statuses[index] !== "correct" && targetIndex !== -1) {
+              statuses[index] = "present";
+              targetLetters[targetIndex] = null;
+            }
+          }
+
+          for (let index = 0; index < 5; index++) {
+            const tile = board.children[currentRow].children[index];
+            const keyButton = keyButtons.get(guessLetters[index]);
+            tile.classList.add(statuses[index]);
+
+            if (statuses[index] === "correct") {
+              keyButton.classList.remove("present", "absent");
+              keyButton.classList.add("correct");
+            } else if (statuses[index] === "present" && !keyButton.classList.contains("correct")) {
+              keyButton.classList.remove("absent");
+              keyButton.classList.add("present");
+            } else if (
+              statuses[index] === "absent" &&
+              !keyButton.classList.contains("correct") &&
+              !keyButton.classList.contains("present")
+            ) {
+              keyButton.classList.add("absent");
+            }
+          }
+
+          if (guess === targetWord) {
+            gameOver = true;
+            showMessage("Splendid! You guessed it!");
+            resetButton.hidden = false;
+            return;
+          }
+
+          currentRow++;
+          currentTile = 0;
+          if (currentRow === 6) {
+            gameOver = true;
+            showMessage(`Game Over! The word was ${targetWord}`);
+            resetButton.hidden = false;
+          }
+        }
+
+        resetButton.addEventListener("click", initWordle);
+        document.addEventListener("keydown", (event) => {
+          if (event.target.closest("button, input, textarea, select")) return;
+          if (event.key === "Backspace") {
+            event.preventDefault();
+            handleInput("BACKSPACE");
+          } else if (event.key === "Enter") {
+            event.preventDefault();
+            handleInput("ENTER");
+          } else {
+            const key = event.key.toUpperCase();
+            if (/^[A-Z]$/.test(key)) handleInput(key);
+          }
+        });
+
+        initWordle();
+      })();
+    </script>
+  </body>
+</html>

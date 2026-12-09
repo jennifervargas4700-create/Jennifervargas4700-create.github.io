@@ -11,141 +11,85 @@
     <style>
       @import url("https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&display=swap");
     </style>
+    <link rel="stylesheet" href="/components.css" />
+    <script src="/components.js" defer></script>
     <title>Jennifer V</title>
   </head>
   <body>
-    <nav>
-      <div class="name">Jennifer V</div>
-      <div class="nav-links">
-        <a href="/index.html" style="color: #333; text-decoration: none"
-          >About Me</a
-        >
-        |
-        <a
-          href="/hobbies/hobbies.html"
-          style="color: #333; text-decoration: none"
-          >Hobbies</a
-        >
-        |
-        <a href="/career/career.html" style="color: #333; text-decoration: none"
-          >Career</a
-        >
-        |
-        <a
-          href="/contact/contact.html"
-          style="color: #333; text-decoration: none"
-          >Contact</a
-        >
-        |
-        <a
-          href="/hangman/hangman.html"
-          style="color: #333; text-decoration: none"
-          >Activity</a
-        >
-      </div>
-    </nav>
+    <div id="site-header"></div>
     <div class="split-container">
       <!-- Left Side Text Panel -->
       <div class="text-panel">
         <h1>An Overview of Jennifer V</h1>
         <p>
           Born in 2003 to immigrant parents, I had always grown up doing some
-          sort of paperwork and phone calls for them. This has shaped me into an
+          sort of paperwork or phone calls for them. This has shaped me into an
           independent and resourceful person to always figure things out on my
           own. I have a sweet chihuahua named Bella who is a tripod. In the past
-          I have owned 2 bunnies and 2 frogs who have sadly passed.
+          I had 2 bunnies and 2 frogs who have sadly passed.
           Additionally, I love traveling to Mexico to visit my relatives in CDMX
           and vacation in Perto Penasco. <br /><br />
           I am currently a student at Phoenix College, pursuing a degree in
-          Information Technology, and am holding a 4-year position as IT Support
-          at a Distribution Center. I hope this website gives you a glimpse of
-          what I am capable of as I have yet to demonstrate my backend skills.
+          Information Technology, and am holding a 4-year position as IT Support Specialist
+          at ThredUp Distribution Center. I hope this website gives you a glimpse of
+          what I am capable of.
         </p>
       </div>
 
-      <!-- Right Side Carousel Panel -->
-      <div class="carousel-panel">
-        <!-- Navigation Arrows -->
-        <button class="nav-btn prev-btn" aria-label="Previous Slide">
-          &#10094;
-        </button>
-        <button class="nav-btn next-btn" aria-label="Next Slide">
-          &#10095;
-        </button>
-
-        <!-- Image Track -->
-        <div class="carousel-track">
-          <div class="carousel-slide">
-            <img src="/images/bunnies.jpg" alt="Bunnies" />
-          </div>
-          <div class="carousel-slide">
-            <img src="/images/dogWalk.JPG" alt="walkBella" />
-          </div>
-          <div class="carousel-slide">
-            <img src="/images/iPadDog.JPG" alt="iPadBella" />
+      <!-- Right Side Jennifer Image -->
+      <div class="jennifer-image">
+        <img src="/images/JenniferV.png" alt="Jennifer V" />
+      </div>
+    </div>
+    <section class="mini-carousel-section" aria-label="Photo galleries">
+      <section class="mini-carousel" aria-labelledby="gallery-one-title">
+        <h2 id="gallery-one-title">Bella</h2>
+        <div class="carousel-viewport">
+          <div class="carousel-track">
+            <div class="carousel-slide">
+              <img src="/images/Bella/Bella.jpeg" alt="Bella" />
+            </div>
+            <div class="carousel-slide">
+              <img src="/images/Bella/Bella2.jpeg" alt="Bella" />
+            </div>
+            <div class="carousel-slide">
+              <img src="/images/Bella/Bella3.png" alt="Bella" />
+            </div>
           </div>
         </div>
-      </div>
-    </div>
-    <div class="reveal-section">
-      <div class="reveal-container">
-        <div class="reveal-overlay"></div>
-        <img src="/images/binary.jpg" alt="Jennifer V" />
-      </div>
-
-      <div class="reveal-text">
-        <p>
-          I don't typically show my face online, so this is a hidden image of
-          myself :P
-        </p>
-      </div>
-    </div>
-    <footer>
-      <p>&copy; 2026 Jennifer Vargas' Personal Website</p>
-      <p>
-        Informally Connect With Me On:
-        <a
-          href="https://www.whattsapp.com"
-          style="color: #333; text-decoration: none"
-          target="_blank"
-          >WhatsApp</a
-        >
-        |
-        <a
-          href="https://www.instagram.com/jen.n.ifer"
-          style="color: #333; text-decoration: none"
-          target="_blank"
-          >Instagram</a
-        >
-        |
-      </p>
-    </footer>
+        <div class="carousel-controls">
+          <button type="button" class="carousel-previous" aria-label="Previous Bella image">Previous</button>
+          <span class="carousel-status" aria-live="polite">1 / 3</span>
+          <button type="button" class="carousel-next" aria-label="Next Bella image">Next</button>
+        </div>
+      </section>
+      <section class="mini-carousel" aria-labelledby="gallery-two-title">
+        <h2 id="gallery-two-title">Bunnies</h2>
+        <div class="carousel-viewport">
+          <div class="carousel-track">
+            <div class="carousel-slide">
+              <img src="/images/bunnies/Bunny1.jpeg" alt="Bunny" />
+            </div>
+            <div class="carousel-slide">
+              <img src="/images/bunnies/Bunny2.jpeg" alt="Bunny" />
+            </div>
+            <div class="carousel-slide">
+              <img src="/images/bunnies/Bunny3.png" alt="Bunny" />
+            </div>
+          </div>
+        </div>
+        <div class="carousel-controls">
+          <button type="button" class="carousel-previous" aria-label="Previous Bunnies image">Previous</button>
+          <span class="carousel-status" aria-live="polite">1 / 3</span>
+          <button type="button" class="carousel-next" aria-label="Next Bunnies image">Next</button>
+        </div>
+      </section>
+    </section>
+    <div id="site-footer"></div>
 
     <style>
       body {
         background-color: #f9f9f9;
-      }
-      nav {
-        align-items: center;
-        background-color: #f1dfe6;
-        padding: 20px;
-        position: top;
-        width: 100%;
-        display: flex;
-        margin: 0;
-        box-sizing: border-box;
-      }
-      .name {
-        font-family: "Mrs Saint Delafield", cursive;
-        text-align: left;
-        font-size: 30px;
-        color: #333;
-      }
-      .nav-links {
-        text-align: right;
-        font-size: 18px;
-        color: #333;
-        margin-left: auto;
       }
       /* Global Reset */
       * {
@@ -183,160 +127,145 @@
         margin-bottom: 30px;
       }
 
-      /* Right Side: Carousel Panel */
-      .carousel-panel {
+      /* Right Side: Jennifer Image */
+      .jennifer-image {
         flex: 1;
-        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 0;
         overflow: hidden;
-        background-color: #000;
+        background-color: #faeff3;
+      }
+
+      .jennifer-image img {
+        display: block;
+        width: 65%;
+        height: 65%;
+        object-fit: cover;
+      }
+
+      .mini-carousel-section {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 32px;
+        padding: 40px;
+        background-color: #faeff3;
+      }
+
+      .mini-carousel {
+        min-width: 0;
+        padding: 24px;
+        background-color: #fff;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .mini-carousel h2 {
+        margin-bottom: 16px;
+        text-align: center;
+        color: #333;
+      }
+
+      .carousel-viewport {
+        overflow: hidden;
+        border-radius: 8px;
+        background-color: #f1dfe6;
       }
 
       .carousel-track {
         display: flex;
         width: 100%;
-        height: 100%;
-        transition: transform 0.5s ease-in-out;
+        transition: transform 0.3s ease;
       }
 
       .carousel-slide {
-        min-width: 100%;
-        height: 100%;
+        display: flex;
+        flex: 0 0 100%;
+        aspect-ratio: 4 / 3;
+        padding: 12px;
       }
 
+      .carousel-placeholder,
       .carousel-slide img {
         width: 100%;
         height: 100%;
-        object-fit: cover; /* Keeps image proportions clean */
       }
 
-      /* Carousel Navigation Buttons */
-      .nav-btn {
-        position: absolute;
-        top: 50%;
-        transform: translateY(-50%);
-        background-color: rgba(0, 0, 0, 0.5);
-        color: white;
-        border: none;
-        padding: 15px;
-        cursor: pointer;
-        font-size: 1.5rem;
-        border-radius: 50%;
-        width: 50px;
-        height: 50px;
+      .carousel-placeholder {
         display: flex;
         align-items: center;
         justify-content: center;
-        z-index: 10;
-        transition: background 0.3s;
+        border: 2px dashed #caa8c0;
+        color: #66515f;
       }
 
-      .nav-btn:hover {
-        background-color: rgba(0, 0, 0, 0.8);
-      }
-
-      .prev-btn {
-        left: 20px;
-      }
-      .next-btn {
-        right: 20px;
-      }
-      .reveal-container {
-        flex: 2;
-        position: relative;
-        width: 400px;
-        height: 300px;
-        overflow: hidden; /* Hides parts of the image that spill over */
-      }
-
-      .reveal-container img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
+      .carousel-slide img {
         display: block;
+        object-fit: cover;
       }
 
-      .reveal-overlay {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background-color: #caa8c0; /* Overlay color (change as needed) */
-        z-index: 10;
-        transition: transform 0.6s cubic-bezier(0.77, 0, 0.175, 1);
-      }
-
-      /* Slide the overlay up to reveal the image on hover */
-      .reveal-container:hover .reveal-overlay {
-        transform: translateY(-100%);
-      }
-
-      .reveal-section {
+      .carousel-controls {
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 40px;
-        padding: 50px;
-        background-color: #faeff3;
+        gap: 16px;
+        margin-top: 16px;
       }
 
-      .reveal-text {
-        max-width: 400px;
-        text-align: center;
-      }
-
-      .reveal-text p {
+      .carousel-controls button {
+        padding: 8px 14px;
+        border: 0;
+        border-radius: 4px;
+        background-color: #caa8c0;
         color: #333;
-        line-height: 1.4;
-        font-size: 1.1rem;
-        line-height: 1.6;
+        cursor: pointer;
       }
 
-      footer {
-        background-color: #f1dfe6;
-        padding: 20px;
-        position: bottom;
-        bottom: 0;
-        width: 100%;
-        text-align: center;
-        margin: 0;
-        box-sizing: border-box;
+      @media (max-width: 500px) {
+        .split-container {
+          height: auto;
+          flex-direction: column;
+        }
+
+        .text-panel,
+        .jennifer-image {
+          min-height: 50vh;
+        }
+
+        .jennifer-image img {
+          object-fit: contain;
+        }
+
+        .mini-carousel-section {
+          grid-template-columns: 1fr;
+          gap: 20px;
+          padding: 24px;
+        }
       }
-      footer a {
-        color: #333;
-        text-decoration: none;
-      }
+
     </style>
     <script>
-      const track = document.querySelector(".carousel-track");
-      const slides = Array.from(track.children);
-      const nextButton = document.querySelector(".next-btn");
-      const prevButton = document.querySelector(".prev-btn");
+      document.querySelectorAll(".mini-carousel").forEach((carousel) => {
+        const track = carousel.querySelector(".carousel-track");
+        const slides = Array.from(track.children);
+        const previousButton = carousel.querySelector(".carousel-previous");
+        const nextButton = carousel.querySelector(".carousel-next");
+        const status = carousel.querySelector(".carousel-status");
+        let currentIndex = 0;
 
-      let currentIndex = 0;
-
-      // Function to transition to the targeted slide index
-      function moveToSlide(index) {
-        track.style.transform = `translateX(-${index * 100}%)`;
-        currentIndex = index;
-      }
-
-      // Event listener for the Next button
-      nextButton.addEventListener("click", () => {
-        if (currentIndex < slides.length - 1) {
-          moveToSlide(currentIndex + 1);
-        } else {
-          moveToSlide(0); // Loop back to the first slide
+        function showSlide(index) {
+          currentIndex = (index + slides.length) % slides.length;
+          track.style.transform = `translateX(-${currentIndex * 100}%)`;
+          status.textContent = `${currentIndex + 1} / ${slides.length}`;
         }
-      });
 
-      // Event listener for the Previous button
-      prevButton.addEventListener("click", () => {
-        if (currentIndex > 0) {
-          moveToSlide(currentIndex - 1);
-        } else {
-          moveToSlide(slides.length - 1); // Loop to the last slide
-        }
+        previousButton.addEventListener("click", () => {
+          showSlide(currentIndex - 1);
+        });
+        nextButton.addEventListener("click", () => {
+          showSlide(currentIndex + 1);
+        });
       });
     </script>
   </body>
